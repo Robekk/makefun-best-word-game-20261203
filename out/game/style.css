@@ -1,0 +1,193 @@
+/* BLENDSMITH — warm paper, charcoal ink, forge orange. System fonts only:
+   nothing loads over the network, so the page works fully offline. */
+:root {
+  --paper: #f7efdc;
+  --paper-2: #fffaf0;
+  --ink: #26221c;
+  --muted: #6b6252;
+  --orange: #c2410c;
+  --orange-soft: #f6d9b8;
+  --green: #1e7a4c;
+  --green-soft: #d8efdd;
+  --red: #b3261e;
+  --red-soft: #f6d5d2;
+  --gold: #b7791f;
+  --line: #e2d5b8;
+  --tile: #fffaf0;
+  --tile-border: #26221c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  min-height: 100vh;
+}
+
+#app {
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 18px 28px 28px;
+}
+
+/* ---- masthead ---- */
+.masthead { text-align: center; margin: 6px 0 18px; }
+.kicker {
+  font-family: 'Trebuchet MS', Verdana, sans-serif;
+  font-size: 12px; letter-spacing: 4px; color: var(--orange);
+  font-weight: bold; text-transform: uppercase;
+}
+.masthead h1 {
+  margin: 6px 0 4px;
+  font-size: 64px; line-height: 1; letter-spacing: 2px;
+}
+.masthead h1 span { color: var(--orange); }
+.tagline { margin: 0; font-size: 19px; font-style: italic; color: var(--muted); }
+.tagline b { color: var(--ink); }
+
+/* ---- cards ---- */
+.card {
+  background: var(--paper-2);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 5px 5px 0 var(--ink);
+  padding: 22px 26px;
+}
+.card h2 {
+  margin: 0 0 10px;
+  font-family: 'Trebuchet MS', Verdana, sans-serif;
+  font-size: 20px; letter-spacing: 1px; text-transform: uppercase;
+}
+.steps { margin: 0 0 16px; padding-left: 22px; font-size: 17px; line-height: 1.55; }
+.steps li { margin-bottom: 6px; }
+.steps b { color: var(--orange); }
+
+/* ---- parent words / ingots ---- */
+.parents {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  flex-wrap: wrap; margin: 6px 0;
+}
+.parents.big { margin: 2px 0 4px; }
+.ingot {
+  background: var(--ink); color: var(--paper);
+  font-family: 'Trebuchet MS', Verdana, sans-serif;
+  font-weight: bold; font-size: 22px; letter-spacing: 2px;
+  padding: 8px 16px; border-radius: 8px;
+}
+.ingot.hot { background: var(--orange); }
+.ingot.mystery { background: var(--gold); min-width: 52px; text-align: center; }
+.plus, .arrow { font-size: 26px; font-weight: bold; color: var(--orange); }
+.example { border-top: 2px dashed var(--line); padding-top: 14px; margin-top: 4px; }
+.example-clue { text-align: center; font-size: 16px; margin: 8px 0 10px; color: var(--muted); }
+.example-clue b { color: var(--ink); }
+.example-tiles { display: flex; justify-content: center; gap: 6px; }
+
+/* ---- tiles and slots ---- */
+.tile {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px;
+  background: var(--tile); border: 2px solid var(--tile-border); border-radius: 8px;
+  font-family: 'Trebuchet MS', Verdana, sans-serif;
+  font-size: 24px; font-weight: bold;
+}
+.tile.demo { background: var(--orange-soft); border-color: var(--orange); }
+.slots { display: flex; justify-content: center; gap: 8px; margin: 14px 0 18px; min-height: 52px; }
+.slot {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 48px; height: 52px;
+  background: var(--paper); border: 2px dashed var(--muted); border-radius: 8px;
+  font-family: 'Trebuchet MS', Verdana, sans-serif;
+  font-size: 28px; font-weight: bold;
+}
+.slot.filled { background: var(--tile); border: 2px solid var(--tile-border); }
+.rack { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 4px 0 16px; }
+.rack-tile {
+  width: 46px; height: 46px; cursor: pointer;
+  background: var(--tile); border: 2px solid var(--tile-border); border-radius: 8px;
+  font-family: 'Trebuchet MS', Verdana, sans-serif;
+  font-size: 22px; font-weight: bold; color: var(--ink);
+  box-shadow: 2px 2px 0 var(--tile-border);
+}
+.rack-tile:hover:not(:disabled) { background: var(--orange-soft); transform: translateY(-2px); }
+.rack-tile.used { opacity: 0.25; box-shadow: none; cursor: default; }
+.clue { text-align: center; font-size: 20px; font-style: italic; margin: 6px 0 4px; color: var(--muted); }
+
+/* ---- buttons ---- */
+.big-btn {
+  display: block; margin: 14px auto 6px; cursor: pointer;
+  background: var(--orange); color: #fff;
+  border: 2px solid var(--ink); border-radius: 999px;
+  font-family: 'Trebuchet MS', Verdana, sans-serif;
+  font-size: 20px; font-weight: bold; letter-spacing: 1px;
+  padding: 12px 30px; box-shadow: 3px 3px 0 var(--ink);
+}
+.big-btn:hover { filter: brightness(1.08); }
+.big-btn.small { display: inline-block; margin: 0; font-size: 17px; padding: 10px 20px; }
+.actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.ghost-btn {
+  cursor: pointer; background: var(--paper-2); color: var(--ink);
+  border: 2px solid var(--ink); border-radius: 999px;
+  font-family: 'Trebuchet MS', Verdana, sans-serif;
+  font-size: 15px; font-weight: bold; padding: 10px 18px;
+}
+.ghost-btn:hover { background: var(--orange-soft); }
+.controls { text-align: center; font-size: 14px; color: var(--muted); margin: 10px 0 0; }
+.controls b { color: var(--ink); }
+.best { text-align: center; font-size: 15px; margin: 8px 0 0; }
+.foot { text-align: center; font-size: 13px; color: var(--muted); margin-top: 14px; font-style: italic; }
+
+/* ---- HUD and timer ---- */
+.hud { display: flex; gap: 10px; margin-bottom: 10px; }
+.hud-item {
+  flex: 1; background: var(--paper-2); border: 2px solid var(--ink); border-radius: 10px;
+  padding: 6px 10px; text-align: center; box-shadow: 3px 3px 0 var(--ink);
+}
+.hud-label {
+  display: block; font-family: 'Trebuchet MS', Verdana, sans-serif;
+  font-size: 11px; letter-spacing: 2px; color: var(--muted); font-weight: bold;
+}
+.hud-value { font-family: 'Trebuchet MS', Verdana, sans-serif; font-size: 22px; font-weight: bold; }
+.hud-value.hearts { color: var(--red); letter-spacing: 2px; }
+.timer {
+  position: relative; height: 22px; margin-bottom: 14px;
+  background: var(--paper-2); border: 2px solid var(--ink); border-radius: 999px; overflow: hidden;
+}
+.timer-fill { height: 100%; background: var(--green); transition: width 1s linear; }
+.timer.low .timer-fill { background: var(--red); }
+.timer-text {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-family: 'Trebuchet MS', Verdana, sans-serif; font-size: 13px; font-weight: bold;
+}
+
+/* ---- feedback ---- */
+.feedback {
+  margin-top: 14px; padding: 10px 14px; border-radius: 10px;
+  font-size: 16px; text-align: center; min-height: 42px;
+}
+.feedback.empty { background: var(--paper); color: var(--muted); font-style: italic; }
+.feedback.good { background: var(--green-soft); color: var(--green); font-weight: bold; border: 2px solid var(--green); }
+.feedback.bad, .feedback.timeout { background: var(--red-soft); color: var(--red); font-weight: bold; border: 2px solid var(--red); }
+.feedback.hint { background: var(--orange-soft); color: var(--orange); font-weight: bold; border: 2px solid var(--orange); }
+
+/* ---- game over ---- */
+.card.over { text-align: center; }
+.final-score { font-size: 84px; line-height: 1; font-weight: bold; color: var(--orange); }
+.final-label { font-family: 'Trebuchet MS', Verdana, sans-serif; letter-spacing: 4px; font-size: 13px; color: var(--muted); margin: 4px 0 18px; }
+.stats { display: flex; gap: 10px; margin-bottom: 14px; }
+.stat {
+  flex: 1; background: var(--paper); border: 2px solid var(--line); border-radius: 10px; padding: 10px 6px;
+}
+.stat-value { display: block; font-family: 'Trebuchet MS', Verdana, sans-serif; font-size: 24px; font-weight: bold; }
+.stat-label { font-size: 13px; color: var(--muted); }
+
+@media (max-width: 640px) {
+  .masthead h1 { font-size: 44px; }
+  .ingot { font-size: 16px; padding: 6px 10px; }
+  .slot { width: 38px; height: 42px; font-size: 22px; }
+  .rack-tile { width: 40px; height: 40px; font-size: 19px; }
+  .stats { flex-wrap: wrap; }
+  .stat { flex: 1 1 40%; }
+}
